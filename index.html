@@ -1,295 +1,96 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6d4aff">
-  <title>اطلبلي | خدماتك تبدأ من هنا</title>
-  <meta name="description" content="اطلبلي — اطلب تصميم تطبيق أو موقع إلكتروني أو سيرة ذاتية بسهولة.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    :root{--ink:#17152b;--muted:#77758d;--purple:#704cff;--line:#ece9f6;--bg:#faf9ff}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:"Cairo",sans-serif;color:var(--ink);background:var(--bg)}
-    a{text-decoration:none;color:inherit}
-    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{padding:20px 0;background:#ffffffd9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10;border-bottom:1px solid #eeeaf7}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:25px}
-    .logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,var(--purple),#b56aff);display:grid;place-items:center;color:white;box-shadow:0 8px 22px #704cff44}
-    .navlinks{display:flex;gap:28px;color:#68657b;font-weight:700;font-size:14px}
-    .navbtn,.primary{background:var(--purple);color:white;padding:12px 22px;border-radius:14px;font-weight:800;box-shadow:0 9px 22px #704cff33}
-    .hero{padding:76px 0 58px;overflow:hidden;position:relative;background:radial-gradient(circle at 10% 20%,#e8e0ff 0,transparent 30%),linear-gradient(135deg,#fbfaff,#f2edff)}
-    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #e2d9ff;border-radius:30px;background:#fff;color:var(--purple);font-weight:800;font-size:13px}
-    h1{font-size:clamp(38px,5vw,62px);line-height:1.25;margin:20px 0 16px;font-weight:900;letter-spacing:-1.5px}
-    h1 span{color:var(--purple)}
-    .lead{font-size:17px;line-height:2;color:#6e6a83;max-width:530px;margin:0 0 28px}
-    .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-    .secondary{padding:12px 20px;border:1px solid #ded8ef;border-radius:14px;background:#fff;font-weight:800}
-    .visual{min-height:360px;position:relative;display:grid;place-items:center}
-    .orb{width:300px;height:300px;border-radius:50%;background:linear-gradient(145deg,#7b55ff,#c4aaff);box-shadow:0 30px 80px #7652d955;position:absolute}
-    .mock{position:relative;width:min(390px,100%);padding:24px;background:#fff;border:1px solid #eee9fa;border-radius:28px;box-shadow:0 25px 70px #30205c24;transform:rotate(-3deg)}
-    .mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-    .dots{display:flex;gap:5px}
-    .dots i{width:7px;height:7px;background:#d8d2e8;border-radius:50%}
-    .mock-title{font-weight:900;font-size:21px}
-    .mock-sub{color:#9691a9;font-size:12px}
-    .service-row{display:flex;align-items:center;gap:12px;padding:13px;margin:10px 0;border:1px solid #f0edf7;border-radius:16px}
-    .service-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#f0ebff;color:#704cff;font-size:21px}
-    .service-row b{display:block;font-size:13px}
-    .service-row small{color:#9994aa}
-    .mini-tag{margin-right:auto;background:#f2edff;color:#704cff;padding:5px 9px;border-radius:9px;font-size:10px;font-weight:800}
-    section{padding:72px 0}
-    .section-head{text-align:center;max-width:650px;margin:0 auto 34px}
-    .kicker{color:var(--purple);font-size:13px;font-weight:900}
-    .section-head h2{font-size:34px;margin:8px 0}
-    .section-head p{color:var(--muted);line-height:1.9;margin:0}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px;transition:.25s;box-shadow:0 8px 30px #21134b06}
-    .card:hover{transform:translateY(-6px);box-shadow:0 18px 42px #21134b12}
-    .card .service-icon{width:54px;height:54px;font-size:25px}
-    .card h3{margin:17px 0 8px;font-size:20px}
-    .card p{color:var(--muted);line-height:1.9;font-size:14px;margin:0 0 16px}
-    .more{color:var(--purple);font-weight:900;font-size:13px}
-    .how{background:#fff}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .step{padding:25px;border:1px solid var(--line);border-radius:20px;background:#fdfcff}
-    .num{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#eee8ff;color:var(--purple);font-weight:900}
-    .step h3{margin:15px 0 7px}
-    .step p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
-    .request{background:linear-gradient(135deg,#211744,#39266e);color:white}
-    .request-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
-    .request h2{font-size:36px;line-height:1.4;margin:10px 0}
-    .request .intro{color:#d1c9e9;line-height:2}
-    .form{background:white;color:var(--ink);padding:27px;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .field{display:flex;flex-direction:column;gap:7px}
-    .field.full{grid-column:1/-1}
-    .field label{font-size:13px;font-weight:800}
-    .field input,.field select,.field textarea{font:inherit;border:1px solid #e8e4f0;border-radius:12px;padding:12px 13px;outline:none;background:#fdfcff}
-    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #704cff16}
-    .field textarea{min-height:100px;resize:vertical}
-    .submit{grid-column:1/-1;border:0;cursor:pointer;font:inherit;font-weight:900;padding:14px;border-radius:13px;background:var(--purple);color:white}
-    .submit:disabled{opacity:.65;cursor:wait}
-    .note{grid-column:1/-1;color:#88839b;font-size:11px;line-height:1.7;margin:0}
-    .form-status{grid-column:1/-1;color:#5d45c8;font-weight:800;font-size:13px;min-height:20px}
-    footer{padding:25px 0;background:#17132b;color:#c7c1d9}
-    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
-    @media(max-width:800px){
-      .hero-grid,.request-grid{grid-template-columns:1fr}
-      .visual{min-height:330px}
-      .cards,.steps{grid-template-columns:1fr}
-      .navlinks{display:none}
-      .hero{padding-top:52px}
-      .request-grid{gap:20px}
-    }
-    @media(max-width:520px){
-      .wrap{width:min(100% - 28px,1120px)}
-      .form{grid-template-columns:1fr;padding:19px}
-      .field.full,.submit,.note,.form-status{grid-column:1}
-      .section-head h2{font-size:28px}
-      .mock{padding:18px}
-      .orb{width:250px;height:250px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6d4aff">
+<title>اطلبلي | خدماتك تبدأ من هنا</title>
+<meta name="description" content="اطلب تصميم تطبيق أو موقع إلكتروني أو سيرة ذاتية بسهولة مع اطلبلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17152b;--muted:#77758d;--purple:#704cff;--purple2:#927cff;--line:#ece9f6;--bg:#faf9ff;--card:#fff;--soft:#f1edff;--shadow:0 18px 55px rgba(55,35,120,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Cairo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:27px;font-weight:900;color:var(--purple)}.brand span{color:var(--ink)}.links{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px}.links a:hover{color:var(--purple)}.nav-actions{display:flex;gap:9px;align-items:center}.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:9px 12px;font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 22px;font:700 15px "Cairo";cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,var(--purple),#9272ff);color:white;box-shadow:0 10px 25px #704cff35}.secondary{background:var(--soft);color:var(--purple)}
+.hero{padding:76px 0 60px;overflow:hidden;background:radial-gradient(circle at 12% 18%,#e7dfff 0,transparent 28%),radial-gradient(circle at 90% 80%,#e7f2ff 0,transparent 25%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px}.eyebrow{display:inline-flex;padding:6px 13px;border-radius:30px;background:var(--soft);color:var(--purple);font-size:13px;font-weight:800}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.28;margin:18px 0}.hero h1 em{font-style:normal;color:var(--purple)}.hero p{color:var(--muted);font-size:17px;max-width:570px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-art{background:linear-gradient(145deg,#7958ff,#b5a3ff);border-radius:34px;min-height:330px;display:grid;place-items:center;position:relative;box-shadow:0 25px 60px #704cff35}.mock{background:white;color:#17152b;border-radius:24px;padding:24px;width:min(78%,300px);box-shadow:0 20px 45px #38208040;transform:rotate(-5deg)}.mock-top{display:flex;justify-content:space-between;align-items:center;font-weight:900}.mock-bubble{background:#f1edff;border-radius:14px;padding:12px;margin:15px 0;color:#704cff;font-weight:700}.mock-line{height:9px;border-radius:9px;background:#eeeaf8;margin:10px 0}.mock-line.short{width:60%}.spark{position:absolute;color:white;font-size:35px}.s1{top:25px;right:30px}.s2{bottom:25px;left:28px}
+section{padding:72px 0}.section-head{text-align:center;margin-bottom:34px}.section-head small{color:var(--purple);font-weight:800}.section-head h2{font-size:32px;margin:5px 0}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);transition:.25s}.card:hover{transform:translateY(-5px)}.service-icon{width:54px;height:54px;border-radius:17px;background:var(--soft);display:grid;place-items:center;font-size:25px}.card h3{margin:14px 0 5px}.card p{color:var(--muted);font-size:14px;margin:0 0 15px}.text-link{color:var(--purple);font-weight:800;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{text-align:center;padding:25px}.step b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--purple);font-size:20px;margin:0 auto 12px}
+.portfolio{background:var(--soft)}.work-card{padding:0;overflow:hidden}.work-visual{height:150px;display:grid;place-items:center;font-size:45px;background:linear-gradient(135deg,#e5ddff,#c9bcff)}.work-card:nth-child(2) .work-visual{background:linear-gradient(135deg,#d8f4ff,#b5dfff)}.work-card:nth-child(3) .work-visual{background:linear-gradient(135deg,#ffe9d9,#ffd0b5)}.work-info{padding:18px}.demo-label{font-size:11px;color:var(--muted);background:var(--bg);border-radius:20px;padding:3px 9px}
+.form-section{background:linear-gradient(135deg,#21174d,#38256e);color:white}.form-section .section-head p{color:#d1c9ed}.form-box{max-width:760px;margin:auto;background:#fff;color:#17152b;border-radius:25px;padding:28px;box-shadow:0 25px 60px #10082f55}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:800}.field input,.field select,.field textarea,.track-input{width:100%;border:1px solid #e7e3f1;border-radius:12px;padding:12px 13px;font:14px "Cairo";outline:none;background:#fff;color:#17152b}.field input:focus,.field select:focus,.field textarea:focus,.track-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #704cff18}.field textarea{min-height:110px;resize:vertical}.form-box .btn{width:100%;margin-top:17px}.status-msg{font-size:13px;text-align:center;margin:12px 0 0;color:#287d50;min-height:24px}.tracking-box{max-width:650px;margin:auto;text-align:center;background:var(--card);border:1px solid var(--line);padding:26px;border-radius:22px;box-shadow:var(--shadow);color:var(--ink)}.track-row{display:flex;gap:10px;margin-top:15px}.track-row .btn{white-space:nowrap}.track-result{margin-top:15px;font-weight:800;color:var(--purple);min-height:25px}.reviews-note{text-align:center;color:var(--muted);font-size:13px;margin-top:15px}
+footer{padding:35px 0;background:#17152b;color:white}footer .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}footer p{color:#c7c3d7;font-size:13px;margin:4px 0}
+.whatsapp{position:fixed;left:20px;bottom:20px;z-index:30;background:#20bd69;color:white;border-radius:50px;padding:12px 18px;font-weight:800;box-shadow:0 10px 25px #20bd6945}
+body.dark{--ink:#f3f0ff;--muted:#b6b0ca;--line:#37314d;--bg:#171426;--card:#211d34;--soft:#30264d;--shadow:0 18px 55px #08061255}body.dark .hero{background:radial-gradient(circle at 12% 18%,#392b60 0,transparent 28%),radial-gradient(circle at 90% 80%,#1d3950 0,transparent 25%)}body.dark .form-box{background:#211d34;color:#f3f0ff}body.dark .field input,body.dark .field select,body.dark .field textarea,body.dark .track-input{background:#171426;color:#f3f0ff;border-color:#37314d}body.dark .portfolio{background:#211d34}body.dark .mock{background:#fff;color:#17152b}
+@media(max-width:800px){.links{display:none}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:260px}.cards,.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.nav{height:66px}.brand{font-size:23px}.hero{padding:50px 0}.cards,.steps{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.form-box{padding:19px}.track-row{flex-direction:column}.section-head h2{font-size:27px}section{padding:55px 0}}
+</style>
 </head>
-
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#"><span class="logo">ط</span> اطلبلي</a>
-    <nav class="navlinks">
-      <a href="#services">الخدمات</a>
-      <a href="#how">كيف نعمل؟</a>
-      <a href="#request">اطلب خدمة</a>
-    </nav>
-    <a class="navbtn" href="#request">ابدأ طلبك</a>
-  </div>
-</header>
-
+<header><div class="wrap nav">
+<a class="brand" href="#">اطلب<span>لي</span></a>
+<nav class="links"><a href="#services">الخدمات</a><a href="#how">كيف نعمل؟</a><a href="#portfolio">أعمالنا</a><a href="#track">متابعة الطلب</a></nav>
+<div class="nav-actions"><button class="icon-btn" id="themeBtn" aria-label="تغيير الوضع">☾</button><a class="btn primary" href="#request">اطلب خدمة</a></div>
+</div></header>
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">✦ فكرتك تستاهل تتنفذ</span>
-        <h1>إنت اطلب…<br><span>وإحنا ننفّذ.</span></h1>
-        <p class="lead">كل اللي محتاجه لمشروعك في مكان واحد. اختار الخدمة، احكيلنا فكرتك، وسيب الباقي علينا.</p>
-        <div class="hero-actions">
-          <a class="primary" href="#request">اطلب خدمتك الآن ←</a>
-          <a class="secondary" href="#services">اكتشف خدماتنا</a>
-        </div>
-      </div>
-
-      <div class="visual">
-        <div class="orb"></div>
-        <div class="mock">
-          <div class="mock-top">
-            <div>
-              <div class="mock-title">أهلاً بيك في اطلبلي 👋</div>
-              <div class="mock-sub">خلّي فكرتك تبدأ النهارده</div>
-            </div>
-            <div class="dots"><i></i><i></i><i></i></div>
-          </div>
-          <div class="service-row"><span class="service-icon">📱</span><div><b>تطوير تطبيق</b><small>حوّل فكرتك لتطبيق</small></div><span class="mini-tag">ابدأ</span></div>
-          <div class="service-row"><span class="service-icon">💻</span><div><b>تصميم موقع</b><small>حضور رقمي يليق بيك</small></div><span class="mini-tag">ابدأ</span></div>
-          <div class="service-row"><span class="service-icon">📄</span><div><b>سيرة ذاتية</b><small>قدّم نفسك باحتراف</small></div><span class="mini-tag">ابدأ</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">خدماتنا</span>
-        <h2>إيه اللي تقدر تطلبه؟</h2>
-        <p>اختار الخدمة المناسبة ليك، وإحنا هنساعدك تحول احتياجك لنتيجة واضحة واحترافية.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <span class="service-icon">📱</span>
-          <h3>تطوير التطبيقات</h3>
-          <p>تطبيقات عملية بتصميم سهل وتجربة استخدام مريحة، تناسب فكرتك واحتياجاتك.</p>
-          <a class="more" href="#request" data-service="تطوير تطبيق">اطلب الخدمة ←</a>
-        </article>
-        <article class="card">
-          <span class="service-icon">🌐</span>
-          <h3>تصميم وتطوير المواقع</h3>
-          <p>مواقع عصرية وسريعة ومتجاوبة مع الموبايل والكمبيوتر وتعرض شغلك بأفضل صورة.</p>
-          <a class="more" href="#request" data-service="تصميم موقع">اطلب الخدمة ←</a>
-        </article>
-        <article class="card">
-          <span class="service-icon">📝</span>
-          <h3>كتابة السيرة الذاتية</h3>
-          <p>تنسيق وكتابة CV بشكل منظم واحترافي يساعدك تقدم خبراتك ومهاراتك بوضوح.</p>
-          <a class="more" href="#request" data-service="كتابة سيرة ذاتية">اطلب الخدمة ←</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="how" id="how">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">بكل بساطة</span>
-        <h2>اطلب في 3 خطوات</h2>
-        <p>من أول اختيار الخدمة لحد ما نتواصل معاك ونفهم تفاصيل طلبك.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><span class="num">01</span><h3>اختار الخدمة</h3><p>حدد الخدمة اللي محتاجها من الخدمات المتاحة.</p></div>
-        <div class="step"><span class="num">02</span><h3>اكتب التفاصيل</h3><p>سيب بيانات التواصل واشرح فكرتك أو المطلوب.</p></div>
-        <div class="step"><span class="num">03</span><h3>هنراجع طلبك</h3><p>هنستخدم بياناتك للتواصل معاك ومناقشة الخطوة التالية.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="request" id="request">
-    <div class="wrap request-grid">
-      <div>
-        <span class="kicker" style="color:#c5b5ff">جاهز تبدأ؟</span>
-        <h2>احكيلنا محتاج إيه،<br>ونبدأ من هنا.</h2>
-        <p class="intro">املأ البيانات الأساسية واكتب تفاصيل طلبك. طلبك هيتبعت إلى تليجرام بعد الضغط على إرسال.</p>
-      </div>
-
-      <form class="form" id="orderForm">
-        <div class="field">
-          <label for="name">الاسم</label>
-          <input id="name" name="name" placeholder="اكتب اسمك" required>
-        </div>
-        <div class="field">
-          <label for="phone">رقم الهاتف</label>
-          <input id="phone" name="phone" type="tel" placeholder="01xxxxxxxxx" required>
-        </div>
-        <div class="field">
-          <label for="email">البريد الإلكتروني</label>
-          <input id="email" name="email" type="email" placeholder="name@example.com" required>
-        </div>
-        <div class="field">
-          <label for="service">الخدمة المطلوبة</label>
-          <select id="service" name="service" required>
-            <option value="">اختار الخدمة</option>
-            <option value="تطوير تطبيق">تطوير تطبيق</option>
-            <option value="تصميم موقع">تصميم موقع</option>
-            <option value="كتابة سيرة ذاتية">كتابة سيرة ذاتية</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label for="details">تفاصيل الطلب</label>
-          <textarea id="details" name="details" placeholder="احكيلنا عن فكرتك أو المطلوب..."></textarea>
-        </div>
-        <button class="submit" id="submitBtn" type="submit">إرسال الطلب</button>
-        <p class="note">بياناتك هتُستخدم للتواصل بخصوص طلبك فقط. متكتبش كلمات مرور أو بيانات بنكية.</p>
-        <div class="form-status" id="status" aria-live="polite"></div>
-      </form>
-    </div>
-  </section>
+<div class="hero"><div class="wrap hero-grid">
+<div><span class="eyebrow">✨ فكرتك علينا… وتنفيذها علينا</span><h1>خدماتك الرقمية<br><em>تبدأ من هنا</em></h1><p>عايز تطبيق؟ موقع إلكتروني؟ أو سيرة ذاتية احترافية؟ اطلب اللي محتاجه بسهولة، وفريق اطلبلي هيتواصل معاك.</p><div class="hero-buttons"><a class="btn primary" href="#request">ابدأ طلبك الآن ←</a><a class="btn secondary" href="#services">اكتشف خدماتنا</a></div></div>
+<div class="hero-art"><span class="spark s1">✦</span><span class="spark s2">✧</span><div class="mock"><div class="mock-top"><span>اطلبلي</span><span>✦</span></div><div class="mock-bubble">طلبك في خطوات بسيطة 🚀</div><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-line"></div><div class="mock-bubble">✔ هنوصلك للي محتاجه</div></div></div>
+</div></div>
+<section id="services"><div class="wrap"><div class="section-head"><small>خدماتنا</small><h2>اختار الخدمة اللي تناسبك</h2><p>كل اللي تحتاجه عشان تنقل فكرتك للعالم الرقمي</p></div>
+<div class="cards">
+<article class="card"><div class="service-icon">📱</div><h3>تطوير تطبيق</h3><p>حوّل فكرتك لتطبيق عملي بواجهة سهلة وتجربة استخدام مميزة.</p><a class="text-link" href="#request" data-service="تطوير تطبيق">اطلب الخدمة ←</a></article>
+<article class="card"><div class="service-icon">🌐</div><h3>تصميم موقع</h3><p>موقع سريع ومتجاوب يعرض مشروعك أو نشاطك بشكل احترافي.</p><a class="text-link" href="#request" data-service="تصميم موقع">اطلب الخدمة ←</a></article>
+<article class="card"><div class="service-icon">📄</div><h3>كتابة سيرة ذاتية</h3><p>سيرة ذاتية منظمة تساعدك تقدم خبراتك ومهاراتك بأفضل صورة.</p><a class="text-link" href="#request" data-service="كتابة سيرة ذاتية">اطلب الخدمة ←</a></article>
+</div></div></section>
+<section id="how"><div class="wrap"><div class="section-head"><small>ببساطة</small><h2>إزاي تطلب؟</h2><p>ثلاث خطوات وتكون بدأت</p></div><div class="steps">
+<div class="card step"><b>١</b><h3>اختار الخدمة</h3><p>حدد الخدمة اللي محتاجها.</p></div><div class="card step"><b>٢</b><h3>ابعت التفاصيل</h3><p>اكتب بياناتك ووصف بسيط لطلبك.</p></div><div class="card step"><b>٣</b><h3>هنرجعلك</h3><p>هنراجع طلبك ونتواصل معاك.</p></div>
+</div></div></section>
+<section class="portfolio" id="portfolio"><div class="wrap"><div class="section-head"><small>نماذج توضيحية</small><h2>من أفكارنا الإبداعية</h2><p>أمثلة شكلية لعرض أنواع الأعمال الممكن تنفيذها، وليست مشاريع عملاء فعلية.</p></div><div class="cards">
+<article class="card work-card"><div class="work-visual">🛍️</div><div class="work-info"><span class="demo-label">نموذج تجريبي</span><h3>متجر إلكتروني</h3><p>واجهة عرض منتجات وطلب سهلة.</p></div></article>
+<article class="card work-card"><div class="work-visual">📲</div><div class="work-info"><span class="demo-label">نموذج تجريبي</span><h3>تطبيق خدمات</h3><p>تجربة منظمة لاختيار الخدمات.</p></div></article>
+<article class="card work-card"><div class="work-visual">🧑‍💼</div><div class="work-info"><span class="demo-label">نموذج تجريبي</span><h3>سيرة ذاتية</h3><p>تنسيق واضح واحترافي للخبرات.</p></div></article>
+</div></div></section>
+<section id="request" class="form-section"><div class="wrap"><div class="section-head"><small style="color:#c8baff">جاهز تبدأ؟</small><h2>ابعتلنا طلبك</h2><p>املأ البيانات وهنستلم طلبك ونتواصل معاك</p></div>
+<form class="form-box" id="requestForm"><div class="fields">
+<div class="field"><label for="name">الاسم بالكامل</label><input id="name" name="name" required placeholder="اكتب اسمك"></div>
+<div class="field"><label for="phone">رقم الهاتف</label><input id="phone" name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+<div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" placeholder="name@example.com"></div>
+<div class="field"><label for="service">الخدمة المطلوبة</label><select id="service" name="service" required><option value="">اختار الخدمة</option><option>تطوير تطبيق</option><option>تصميم موقع</option><option>كتابة سيرة ذاتية</option><option>خدمة أخرى</option></select></div>
+<div class="field full"><label for="details">تفاصيل الطلب</label><textarea id="details" name="details" required placeholder="اشرح لنا فكرتك أو المطلوب..."></textarea></div>
+</div><button class="btn primary" type="submit" id="sendBtn">إرسال الطلب ✨</button><p class="status-msg" id="formStatus" aria-live="polite"></p></form>
+</div></section>
+<section id="track"><div class="wrap"><div class="section-head"><small>خليك متابع</small><h2>تابع حالة طلبك</h2><p>اكتب رقم المتابعة اللي ظهر لك بعد إرسال الطلب</p></div><div class="tracking-box"><input class="track-input" id="trackingCode" placeholder="مثال: OTL-AB12CD34" aria-label="رقم المتابعة"><div class="track-row"><button class="btn primary" id="trackBtn">اعرض حالة الطلب</button></div><div class="track-result" id="trackResult" aria-live="polite"></div></div>
+<div class="reviews-note">⭐ آراء العملاء هتُضاف هنا بعد استلام تقييمات حقيقية وموافقة أصحابها على النشر.</div></div></section>
 </main>
-
-<footer>
-  <div class="wrap foot">
-    <strong>اطلبلي © 2026</strong>
-    <span>فكرتك تبدأ بطلب.</span>
-    <a href="#">العودة للأعلى ↑</a>
-  </div>
-</footer>
-
+<footer><div class="wrap foot"><div><div class="brand" style="color:white">اطلبلي</div><p>خدمات رقمية أقرب وأسهل.</p></div><p>© <span id="year"></span> اطلبلي — جميع الحقوق محفوظة</p></div></footer>
+<a class="whatsapp" href="https://wa.me/201024302306" target="_blank" rel="noopener">واتساب ✆</a>
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5eAT1rrfuXhhNaFiqI47isX7tkLqiw9OOC71W8EJdH_5pakeu2PIdl08DfL7VYRa6/exec";
-
-  document.querySelectorAll("[data-service]").forEach(link => {
-    link.addEventListener("click", () => {
-      document.getElementById("service").value = link.dataset.service;
-    });
-  });
-
-  document.getElementById("orderForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const status = document.getElementById("status");
-    const button = document.getElementById("submitBtn");
-
-    const data = Object.fromEntries(new FormData(this).entries());
-
-    const payload = {
-      name: data.name,
-      phone: data.phone,
-      email: data.email,
-      service: data.service,
-      details: data.details || "لا توجد",
-      submittedAt: new Date().toLocaleString("ar-EG")
-    };
-
-    button.disabled = true;
-    button.textContent = "جاري إرسال الطلب...";
-    status.textContent = "جاري إرسال طلبك...";
-
-    try {
-      await fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify(payload)
-      });
-
-      status.textContent = "تم إرسال الطلب بنجاح.";
-      status.style.color = "#16803c";
-      this.reset();
-
-    } catch (error) {
-      status.textContent = "حصل خطأ في الإرسال. راجع الإنترنت وحاول مرة أخرى.";
-      status.style.color = "#b42318";
-
-    } finally {
-      button.disabled = false;
-      button.textContent = "إرسال الطلب";
-    }
-  });
+const API_URL="https://script.google.com/macros/s/AKfycbz5eAT1rrfuXhhNaFiqI47isX7tkLqiw9OOC71W8EJdH_5pakeu2PIdl08DfL7VYRa6/exec";
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("otlobly-dark",document.body.classList.contains("dark")?"1":"0");document.getElementById("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾"});
+if(localStorage.getItem("otlobly-dark")==="1"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀"}
+document.querySelectorAll("[data-service]").forEach(a=>a.addEventListener("click",()=>{document.getElementById("service").value=a.dataset.service}));
+function makeTrackingId(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let out="";for(let i=0;i<8;i++)out+=chars[Math.floor(Math.random()*chars.length)];return "OTL-"+out}
+document.getElementById("requestForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("sendBtn"),status=document.getElementById("formStatus");btn.disabled=true;btn.textContent="جاري الإرسال...";
+ const data=Object.fromEntries(new FormData(e.target).entries());data.trackingId=makeTrackingId();data.submittedAt=new Date().toISOString();
+ try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+ status.textContent="تم إرسال الطلب. احتفظ برقم المتابعة: "+data.trackingId;document.getElementById("trackingCode").value=data.trackingId;localStorage.setItem("otlobly-last-tracking",data.trackingId);e.target.reset();
+ }catch(err){status.textContent="حصلت مشكلة في الإرسال. حاول مرة تانية أو تواصل معنا على واتساب.";status.style.color="#b42318"}
+ finally{btn.disabled=false;btn.textContent="إرسال الطلب ✨"}
+});
+const saved=localStorage.getItem("otlobly-last-tracking");if(saved)document.getElementById("trackingCode").value=saved;
+document.getElementById("trackBtn").addEventListener("click",()=>{
+ const code=document.getElementById("trackingCode").value.trim().toUpperCase(),out=document.getElementById("trackResult");
+ if(!/^OTL-[A-Z0-9]{8}$/.test(code)){out.textContent="تأكد من كتابة رقم متابعة صحيح.";return}
+ out.textContent="جاري البحث عن الطلب...";
+ const callback="otloblyCallback"+Date.now();const script=document.createElement("script");
+ window[callback]=result=>{out.textContent=result.found?"حالة طلبك: "+result.status:"لم نعثر على طلب بهذا الرقم.";delete window[callback];script.remove()};
+ script.onerror=()=>{out.textContent="تعذر جلب الحالة الآن. حاول لاحقاً.";delete window[callback];script.remove()};
+ script.src=API_URL+"?track="+encodeURIComponent(code)+"&callback="+callback;document.body.appendChild(script);
+});
 </script>
-</body>
-</html>
+</body></html>
